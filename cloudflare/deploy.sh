@@ -6,5 +6,6 @@ cd "$(dirname "$0")/.."
 rm -rf out
 STATIC_EXPORT=1 npx next build
 cp cloudflare/_headers out/_headers
+./scripts/verify-ads-txt.sh
 cd cloudflare
 npx wrangler pages deploy ../out --project-name didnthappen-web --branch main --commit-dirty=true
